@@ -1,0 +1,12 @@
+#!/bin/sh
+# Runs the Spotless format check before allowing a commit.
+# Fix issues automatically with: ./mvnw spotless:apply
+
+echo "Running format check (spotless:check)..."
+./mvnw -q spotless:check
+if [ $? -ne 0 ]; then
+    echo ""
+    echo "Format check failed. Run './mvnw spotless:apply' to fix formatting, then commit again."
+    exit 1
+fi
+echo "Format check passed."

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs the full test suite before allowing a push.
+
+echo "Running tests before push..."
+./mvnw -q test
+if [ $? -ne 0 ]; then
+    echo ""
+    echo "Tests failed. Fix them before pushing."
+    exit 1
+fi
+echo "All tests passed."
