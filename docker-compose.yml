@@ -1,0 +1,11 @@
+services:
+  database:
+    image: mariadb:11.2   # Explicitly pulls a modern, updated version
+    container_name: employee-manager-db
+    ports:
+      - "3306:3306"       # Maps the database port to your host machine
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword 
+      MYSQL_DATABASE: employeedb
+      MYSQL_USER: elkin
+      MYSQL_PASSWORD: admin123
